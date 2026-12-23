@@ -1,6 +1,6 @@
 import { createOpenAI } from "@ai-sdk/openai";
 import { createAnthropic } from "@ai-sdk/anthropic";
-import { createGoogleGenerativeAI } from "@ai-sdk/google";
+import { createGoogle } from "@ai-sdk/google";
 import type { LanguageModel } from "ai";
 import type { Provider } from "../session/types.js";
 
@@ -11,7 +11,7 @@ export function createModel(provider: Provider, apiKey: string, modelName: strin
 		case "claude":
 			return createAnthropic({ apiKey })(modelName);
 		case "gemini":
-			return createGoogleGenerativeAI({ apiKey })(modelName);
+			return createGoogle({ apiKey })(modelName);
 		default:
 			throw new Error("Unsupported AI provider. Use /setup to choose a valid provider.");
 	}
