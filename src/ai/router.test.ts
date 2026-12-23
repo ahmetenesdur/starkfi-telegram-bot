@@ -48,7 +48,8 @@ function answer(stopReason: string, block: object, delta: object): Response {
 }
 
 async function callTool(tools: McpToolSet, name: string, input: object): Promise<string> {
-	const result = await tools[name].execute(input, { toolCallId: "call_test", messages: [] });
+	const options = { toolCallId: "call_test", messages: [], context: {} };
+	const result = await tools[name].execute(input, options);
 	return JSON.stringify(result);
 }
 

@@ -47,7 +47,7 @@ jobs:
         with:
           persist-credentials: false
       - run: docker build --tag starkfi-telegram-bot .
-      # The SQLite driver is a native module: it can install and still not load on Alpine.
+      # The SQLite driver is a native module: it can install and still not load on Alpine Linux.
       - name: Open a database in the image
         run: |
           docker run --rm --entrypoint node starkfi-telegram-bot \

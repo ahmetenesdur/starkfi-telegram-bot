@@ -1,4 +1,4 @@
-import { streamText, stepCountIs, type ModelMessage } from "ai";
+import { isStepCount, streamText, type ModelMessage } from "ai";
 import { createModel } from "./providers.js";
 import { SYSTEM_PROMPT } from "./system-prompt.js";
 import type { Provider } from "../session/types.js";
@@ -94,12 +94,12 @@ export async function processMessage(input: RouterInput): Promise<RouterResult> 
 		const result = streamText({
 			model,
 			tools,
-			system: SYSTEM_PROMPT,
+			instructions: SYSTEM_PROMPT,
 			messages,
 			abortSignal,
-			stopWhen: stepCountIs(10),
+			stopWhen: isStepCount(10),
 
-			onStepFinish({ stepNumber, finishReason, usage }) {
+			onStepEnd({ stepNumber, finishReason, usage }) {
 				logger.debug("AI step stream completed", {
 					stepNumber,
 					reason: finishReason,
@@ -107,16 +107,16 @@ export async function processMessage(input: RouterInput): Promise<RouterResult> 
 				});
 			},
 
-			experimental_onToolCallStart({ toolCall }) {
+			onToolExecutionStart({ toolCall }) {
 				const label = TOOL_LABELS[toolCall.toolName] ?? toolCall.toolName;
 				logger.debug("Tool call started", { toolName: toolCall.toolName });
 				onStatusUpdate?.(label);
 			},
 
-			experimental_onToolCallFinish({ toolCall, durationMs }) {
+			onToolExecutionEnd({ toolCall, toolExecutionMs }) {
 				logger.debug("Tool call stream completed", {
 					toolName: toolCall.toolName,
-					durationMs,
+					durationMs: toolExecutionMs,
 				});
 			},
 		});

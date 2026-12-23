@@ -81,7 +81,7 @@ pnpm dev
 
 ## Requirements
 
-- Node.js 22.12+
+- Node.js 22.18+
 - Telegram bot token from [@BotFather](https://t.me/BotFather)
 - API key from OpenAI, Anthropic, or Google
 
