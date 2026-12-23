@@ -35,7 +35,7 @@
     "@ai-sdk/mcp": "^1.0.110",
     "@ai-sdk/openai": "^3.0.149",
     "@modelcontextprotocol/client": "^2.5.0",
-    "ai": "^6.0.348",
+    "ai": "^7.1.7",
     "better-sqlite3": "^12.11.1",
     "marked": "^18.4.2",
     "telegraf": "^4.16.3",
