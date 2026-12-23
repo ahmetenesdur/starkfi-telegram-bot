@@ -69,6 +69,7 @@ Development mode uses `tsx watch` for hot-reload. The bot connects via long poll
 | `pnpm dev`          | Development with hot-reload |
 | `pnpm build`        | Production build (tsup)     |
 | `pnpm start`        | Run production build        |
+| `pnpm test`         | Tests (need npm, no keys)   |
 | `pnpm typecheck`    | Type check without emitting |
 | `pnpm lint`         | ESLint                      |
 | `pnpm lint:fix`     | ESLint auto-fix             |

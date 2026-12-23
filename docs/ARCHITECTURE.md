@@ -136,16 +136,18 @@ The AI router (`router.ts`) catches and classifies provider errors into user-fri
 
 ## Dependencies
 
-| Package             | Purpose                               |
-| ------------------- | ------------------------------------- |
-| `telegraf`          | Telegram Bot API framework            |
-| `ai`                | Vercel AI SDK — unified LLM interface |
-| `@ai-sdk/mcp`       | MCP client for AI SDK                 |
-| `@ai-sdk/openai`    | OpenAI provider                       |
-| `@ai-sdk/anthropic` | Anthropic (Claude) provider           |
-| `@ai-sdk/google`    | Google (Gemini) provider              |
-| `better-sqlite3`    | SQLite driver for session storage     |
-| `zod`               | Schema validation for config          |
+| Package                        | Purpose                                    |
+| ------------------------------ | ------------------------------------------ |
+| `telegraf`                     | Telegram Bot API framework                 |
+| `ai`                           | Vercel AI SDK — unified LLM interface      |
+| `@ai-sdk/mcp`                  | MCP client for AI SDK                      |
+| `@modelcontextprotocol/client` | MCP SDK v2, starts the MCP child process   |
+| `@ai-sdk/openai`               | OpenAI provider                            |
+| `@ai-sdk/anthropic`            | Anthropic (Claude) provider                |
+| `@ai-sdk/google`               | Google (Gemini) provider                   |
+| `better-sqlite3`               | SQLite driver for session storage          |
+| `marked`                       | Converts Markdown replies to Telegram HTML |
+| `zod`                          | Schema validation for config               |
 
 ---
 
