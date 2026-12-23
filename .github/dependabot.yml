@@ -24,10 +24,12 @@ updates:
       prefix: chore
       include: scope
     groups:
-      # A new major version of "ai" needs the matching major version of every provider.
+      # A new major version of "ai" needs the matching major version of every provider. Without the
+      # exclusion, Dependabot counts the providers to the other group and opens a pull request each.
       ai-sdk:
         patterns: [ai, "@ai-sdk/*"]
       minor-and-patch:
+        exclude-patterns: [ai, "@ai-sdk/*"]
         update-types: [minor, patch]
 
   - package-ecosystem: github-actions
