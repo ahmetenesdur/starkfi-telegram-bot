@@ -1,0 +1,46 @@
+# Minor and patch updates arrive as one pull request, the AI SDK packages as another, and any other
+# major update on its own. The cooldown skips versions younger than a week, because compromised npm
+# releases are usually found and removed within days. It does not delay security updates.
+
+version: 2
+
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 5
+    ignore:
+      # The Node.js types stay on the oldest supported major, so newer APIs fail the typecheck.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+      # typescript-eslint does not support TypeScript 7 yet.
+      - dependency-name: typescript
+        update-types: [version-update:semver-major]
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: chore
+      include: scope
+    groups:
+      # A new major version of "ai" needs the matching major version of every provider.
+      ai-sdk:
+        patterns: [ai, "@ai-sdk/*"]
+      minor-and-patch:
+        update-types: [minor, patch]
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    cooldown:
+      default-days: 7
+    commit-message:
+      prefix: ci
+      include: scope
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
