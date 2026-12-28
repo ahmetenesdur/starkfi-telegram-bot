@@ -34,7 +34,7 @@
     "@ai-sdk/google": "^4.0.141",
     "@ai-sdk/mcp": "^2.0.116",
     "@ai-sdk/openai": "^4.0.136",
-    "@modelcontextprotocol/client": "^2.5.0",
+    "@modelcontextprotocol/client": "^2.6.0",
     "ai": "^7.1.7",
     "better-sqlite3": "^13.2.0",
     "marked": "^18.4.2",
